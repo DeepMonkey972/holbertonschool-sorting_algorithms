@@ -62,8 +62,8 @@ void quick_sort_rec(int *array, int min, int max, size_t size)
 	{
 		int pivot = partition(array, min, max, size);
 
-		quick_sort_rec(array, pivot + 1, max, size);
 		quick_sort_rec(array, min, pivot - 1, size);
+		quick_sort_rec(array, pivot + 1, max, size);
 	}
 }
 /**

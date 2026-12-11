@@ -41,7 +41,7 @@ int partition(int *array, int min, int max, size_t size)
 			i++;
 		}
 	}
-	if (i != max)
+	if (array[i] != array[max])
 	{
 		echange(&array[i], &array[max]);
 		print_array(array, size);
@@ -60,8 +60,9 @@ void quick_sort_rec(int *array, int min, int max, size_t size)
 {
 	if (min < max)
 	{
-		int pivot = partition(array, min, max, size);
+		int pivot;
 
+		pivot = partition(array, min, max, size);
 		quick_sort_rec(array, min, pivot - 1, size);
 		quick_sort_rec(array, pivot + 1, max, size);
 	}
